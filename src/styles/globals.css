@@ -12,7 +12,7 @@ body {
   @apply mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 motion-reduce:transition-none
 }
 .navText {
-  @apply text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200
+  @apply text-xs font-bold uppercase tracking-widest text-slate-400 group-hover:text-slate-200
 }
 .visible .navLine {
   @apply w-16 bg-slate-200
