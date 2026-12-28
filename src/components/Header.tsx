@@ -5,36 +5,54 @@ import socialLogos from "public/socialLogos";
 const Header = () => {
   const [visible, setVisible] = useState("about");
 
+  // Select the section under an imaginary line that moves from the top of the
+  // screen to the bottom as the page scrolls from start to end. Every section
+  // gets its turn, whatever its height or the height of the screen.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(
-          ({ intersectionRect: { bottom, top }, target: { id } }) => {
-            switch (id) {
-              case "about":
-                setVisible(bottom > 70 ? id : "experience");
-                break;
-              case "projects":
-                if (top === 0) break;
-                if (top < window.innerHeight * 0.7) setVisible("experience");
-                if (top < window.innerHeight * 0.4) setVisible(id);
-                break;
-              default:
-                break;
-            }
-          },
-        );
-      },
-      {
-        threshold: Array(10)
-          .fill(1)
-          .map((n: number, i) => (n + i) / 10),
-      },
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main section[id]"),
+    );
+    let clicked = false;
+
+    const update = () => {
+      if (clicked) return;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const line =
+        maxScroll > 0 ? (window.scrollY / maxScroll) * window.innerHeight : 0;
+      const passed = sections.filter(
+        (el) => el.getBoundingClientRect().top <= line,
+      );
+      const current = passed[passed.length - 1] ?? sections[0];
+      if (current) setVisible(current.id);
+    };
+
+    // A clicked link stays selected until the user scrolls again.
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('.nav a[href^="#"]');
+      if (!link) return;
+      clicked = true;
+      setVisible(link.getAttribute("href")!.slice(1));
+    };
+    const release = () => {
+      clicked = false;
+    };
+    const releaseOn = ["wheel", "touchmove", "keydown", "pointerdown"];
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("click", onClick);
+    releaseOn.forEach((type) =>
+      window.addEventListener(type, release, { passive: true }),
     );
 
-    document.querySelectorAll("section").forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("click", onClick);
+      releaseOn.forEach((type) => window.removeEventListener(type, release));
+    };
   }, []);
 
   useEffect(() => {
