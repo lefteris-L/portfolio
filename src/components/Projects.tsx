@@ -14,33 +14,11 @@ const Projects = () => (
     <div>
       <ul className="group/list">
         <Project
-          href='https://andromedastrology.com'
-          name='Andromeda Astrology'
-          description='Full-featured astrology web app for generating birth charts, synastry compatibility reports, transits, solar returns, and numerology readings with PDF export functionality.'
-          skills={['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Stripe', 'jsPDF']}
-          src='/andromeda.png'
-        />
-        <Project
           href='https://flixmap.app'
           name='FlixMap'
           description='Netflix availability checker that helps users discover which countries have specific movies and TV shows available on Netflix, with trending searches powered by Redis cache.'
           skills={['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Redis', 'Vercel']}
           src='/flixmap.png'
-        />
-        <Project
-          href='https://t.me/tmpGmailBot'
-          name='Temp Gmail Telegram Bot'
-          description='Telegram bot that lets the user generate temporary gmails (backend) to use in order to avoid spam, with a separate inbox webpage (frontend).'
-          skills={['Node.js', 'React', 'Webpack', 'Tailwind CSS', 'MongoDB', 'Stripe', 'SendGrid', 'Telegram Bot API']}
-          src='/bot.png'
-        />
-        <Project
-          href='https://logos.lefterisloizides.com'
-          name='AI Logo Generator App'
-          description='Web app that lets the user generate highly customized logos
-          using the DALL-E API.'
-          skills={['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Styled Components', 'PostgreSQL', 'Prisma ORM', 'Stripe', 'AWS S3', 'GCP (Google Cloud Platform)', 'OpenAI API', 'Vercel']}
-          src='/logos.png'
         />
         <Project
           href='https://chat-gpt-api-l2r6.onrender.com/'
